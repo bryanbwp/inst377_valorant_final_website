@@ -24,23 +24,25 @@ app.get('/', (req, res) => {
 })
 
 app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+	/* Remnant of Prof. Dash's Week 13 example  ######## */
+	console.log('Attempting to get all Customers');
 
-  const { data, error } = await supabase.from('customer').select();
+	const { data, error } = await supabase.from('customer').select();
 
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to retrieve your data',
-    });
-  } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
-    res.json(data);
-  }
+	if (error) {
+		console.log(`Error: ${JSON.stringify(error)}`);
+		res.statusCode = 500;
+		res.json({
+		message: 'An error occurred when attempting to retrieve your data',
+		});
+	} else {
+		console.log(`Recieved Data: ${JSON.stringify(data)}`);
+		res.json(data);
+	}
 });
 
 app.post('/customer', async (req, res) => {
+	/* Remnant of Prof. Dash's Week 13 example  ######## */
   console.log('Attempting to add Customer');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
@@ -81,5 +83,5 @@ app.post('/customer', async (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`App is available on port: ${port}`);
+  console.log(`Valorant App is available on port: ${port}`);
 });
