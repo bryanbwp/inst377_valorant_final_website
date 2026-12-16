@@ -1,3 +1,5 @@
+/* YOUR BACKEND. Put API keys and other sensitive stuff here */
+
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
@@ -9,12 +11,17 @@ const port = 3000;
 dotenv.config();
 
 app.use(bodyParser.json());
+app.use(express.static(__dirname + '/public'));
 
 // sensitive data!!!!11
 // Initialize Supabase Client
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
+
+app.get('/', (req, res) => {
+	res.sendFile('/public/homepage.html', { root: __dirname });
+})
 
 app.get('/customers', async (req, res) => {
   console.log('Attempting to get all Customers');
