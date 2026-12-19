@@ -102,3 +102,19 @@ nav a {
     color: inherit;
     text-decoration: none;
 }
+
+/* Grid Layout for Skins */
+
+.mainpage-container h2 {
+	font-family: 'Valorant', sans-serif;
+    color: #FF4655;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.skin-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 20px;
+	padding: 20px;
+}
