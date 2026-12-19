@@ -75,3 +75,30 @@ footer h4{
 	font-size: large;
 	color: #FF4655;
 }
+
+/* Mainpage Styling */
+nav  {
+    background-color: #FF4655;
+    text-align: center;
+}
+
+nav li{
+    display: inline-block;
+	font-family: 'Valorant', sans-serif;
+	font-size: large;
+    position: relative;
+    padding: 10px;
+    color: rgba(255, 255, 0, 0.797);
+}
+
+nav li:hover {
+    background-color: #FF6B7A;
+	color: #ffffff;
+  	transform: scale(1.05);
+}
+
+nav a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
