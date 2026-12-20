@@ -1,3 +1,4 @@
+// Prices are maintained locally because the skin API does not include them.
 const skinPricesByTier = new Map([
     ['Select Edition', '875 VP'],
     ['Deluxe Edition', '1,275 VP'],
@@ -6,6 +7,7 @@ const skinPricesByTier = new Map([
     ['Exclusive Edition', 'Varies']
 ]);
 
+// Fetch skin and tier data, then show the list or the skin selected by ?skin=UUID.
 async function fetchData() {
     try {
         const [skinsResponse, tiersResponse] = await Promise.all([
@@ -43,6 +45,7 @@ async function fetchData() {
 
 fetchData();
 
+// Filter the list as the user types a weapon or skin name.
 function displaySkins(skins) {
     const searchInput = document.getElementById('skin-search');
     const renderFilteredSkins = () => {
@@ -57,6 +60,7 @@ function displaySkins(skins) {
     renderFilteredSkins();
 }
 
+// Build clickable cards that open the matching skin's detail URL.
 function displaySkinCards(skins) {
     const skinContainer = document.getElementById('skin-grid');
     skinContainer.replaceChildren();
@@ -89,6 +93,7 @@ function displaySkinCards(skins) {
     });
 }
 
+// Fill the HTML templates with the selected skin, tier, price, and chromas.
 function displaySkinDetails(skin, tiersByUuid) {
     const skinContainer = document.getElementById('skin-grid');
     const skinName = skin.displayName || 'Unnamed skin';
@@ -131,6 +136,7 @@ function displaySkinDetails(skin, tiersByUuid) {
     skinContainer.replaceChildren(detail);
 }
 
+// Give the user a way back when the URL contains an unknown skin UUID.
 function displayNotFound() {
     const skinContainer = document.getElementById('skin-grid');
     const notFoundElement = document.createElement('div');
