@@ -1,3 +1,11 @@
+const skinPricesByTier = new Map([
+    ['Select Edition', '875 VP'],
+    ['Deluxe Edition', '1,275 VP'],
+    ['Premium Edition', '1,775 VP'],
+    ['Ultra Edition', 'Varies'],
+    ['Exclusive Edition', 'Varies']
+]);
+
 async function fetchData() {
     try {
         const [skinsResponse, tiersResponse] = await Promise.all([
@@ -16,6 +24,7 @@ async function fetchData() {
         const tiersByUuid = new Map(tiersData.data.map(tier => [tier.uuid, tier]));
         const selectedUuid = new URLSearchParams(window.location.search).get('skin');
         const selectedSkin = skins.find(skin => skin.uuid === selectedUuid);
+        document.getElementById('skin-search-container').hidden = Boolean(selectedUuid);
 
         if (selectedUuid) {
             if (selectedSkin) {
@@ -35,8 +44,31 @@ async function fetchData() {
 fetchData();
 
 function displaySkins(skins) {
+    const searchInput = document.getElementById('skin-search');
+    const renderFilteredSkins = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        const filteredSkins = skins.filter(skin =>
+            (skin.displayName || '').toLowerCase().includes(query)
+        );
+        displaySkinCards(filteredSkins);
+    };
+
+    searchInput.addEventListener('input', renderFilteredSkins);
+    renderFilteredSkins();
+}
+
+function displaySkinCards(skins) {
     const skinContainer = document.getElementById('skin-grid');
-    skinContainer.innerHTML = '';
+    skinContainer.replaceChildren();
+
+    if (skins.length === 0) {
+        const message = document.createElement('p');
+        message.classList.add('skin-empty-state');
+        message.textContent = 'No skins match your search.';
+        skinContainer.appendChild(message);
+        return;
+    }
+
     skins.forEach(skin => {
         const skinElement = document.createElement('a');
         skinElement.classList.add('skin', 'skin-link');
@@ -74,6 +106,8 @@ function displaySkinDetails(skin, tiersByUuid) {
     const tier = tiersByUuid.get(skin.contentTierUuid);
     detail.querySelector('[data-skin-tier]').textContent =
         tier ? tier.displayName : 'Unknown';
+    detail.querySelector('[data-skin-price]').textContent =
+        tier ? skinPricesByTier.get(tier.displayName) || 'Varies' : 'Unknown';
 
     const chromasGrid = detail.querySelector('[data-skin-chromas]');
     const chromaTemplate = document.getElementById('chroma-template');

@@ -21,6 +21,10 @@
         </nav>
         <div class = "mainpage-container">
             <h2>Browse Valorant Skins</h2>
+            <div class="skin-search" id="skin-search-container">
+                <label for="skin-search">Filter by weapon or skin series</label>
+                <input id="skin-search" type="search" placeholder="e.g. Vandal or Prime">
+            </div>
             <div class = "skin-grid" id="skin-grid">
                 <!-- Skins will be dynamically loaded here -->
             </div>
@@ -32,6 +36,7 @@
                 <h3 data-skin-name></h3>
                 <img class="skin-detail-image" data-skin-image alt="">
                 <p>Content tier: <span data-skin-tier></span></p>
+                <p>Price: <span data-skin-price></span></p>
                 <h4>Chromas</h4>
                 <div class="chroma-grid" data-skin-chromas></div>
             </section>
