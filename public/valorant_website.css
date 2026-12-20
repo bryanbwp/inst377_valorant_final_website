@@ -118,3 +118,27 @@ nav a {
 	gap: 20px;
 	padding: 20px;
 }
+
+.skin {
+	min-width: 0;
+	padding: 16px;
+	background-color: #1A2631;
+	border: 1px solid #34424F;
+	border-radius: 8px;
+	text-align: center;
+}
+
+.skin h3 {
+	margin: 0 0 12px;
+	color: #BDBCB7;
+	font-size: 1rem;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.skin img {
+	display: block;
+	width: 100%;
+	height: 160px;
+	object-fit: contain;
+}
