@@ -25,5 +25,22 @@
                 <!-- Skins will be dynamically loaded here -->
             </div>
         </div>
+        
+        <template id="skin-detail-template">
+            <section class="skin-detail">
+                <a class="back-link" href="mainpage.html">Back to all skins</a>
+                <h3 data-skin-name></h3>
+                <img class="skin-detail-image" data-skin-image alt="">
+                <p>Content tier: <span data-skin-tier></span></p>
+                <h4>Chromas</h4>
+                <div class="chroma-grid" data-skin-chromas></div>
+            </section>
+        </template>
+        <template id="chroma-template">
+            <div class="chroma">
+                <p data-chroma-name></p>
+                <img data-chroma-image alt="">
+            </div>
+        </template>
     </body>
 </html>

@@ -1,12 +1,36 @@
 async function fetchData() {
     try {
-        const response = await fetch('https://valorant-api.com/v1/weapons/skins');
-        const data = await response.json();
-        const skins = data.data;
-        displaySkins(skins);
+        const [skinsResponse, tiersResponse] = await Promise.all([
+            fetch('https://valorant-api.com/v1/weapons/skins'),
+            fetch('https://valorant-api.com/v1/contenttiers')
+        ]);
+        if (!skinsResponse.ok || !tiersResponse.ok) {
+            throw new Error('Unable to fetch skin or content tier data');
+        }
+
+        const [skinsData, tiersData] = await Promise.all([
+            skinsResponse.json(),
+            tiersResponse.json()
+        ]);
+        const skins = skinsData.data;
+        const tiersByUuid = new Map(tiersData.data.map(tier => [tier.uuid, tier]));
+        const selectedUuid = new URLSearchParams(window.location.search).get('skin');
+        const selectedSkin = skins.find(skin => skin.uuid === selectedUuid);
+
+        if (selectedUuid) {
+            if (selectedSkin) {
+                displaySkinDetails(selectedSkin, tiersByUuid);
+            } else {
+                displayNotFound();
+            }
+        } else {
+            displaySkins(skins);
+        }
     } catch (error) {
         console.error('Error fetching skin data:', error);
-    }};
+        document.getElementById('skin-grid').textContent = 'Unable to load skins right now.';
+    }
+}
 
 fetchData();
 
@@ -14,9 +38,10 @@ function displaySkins(skins) {
     const skinContainer = document.getElementById('skin-grid');
     skinContainer.innerHTML = '';
     skins.forEach(skin => {
-        const skinElement = document.createElement('div');
-        skinElement.classList.add('skin');
-        const skinName = skin.displayName || skin.name || 'Unnamed skin';
+        const skinElement = document.createElement('a');
+        skinElement.classList.add('skin', 'skin-link');
+        skinElement.href = `?skin=${encodeURIComponent(skin.uuid)}`;
+        const skinName = skin.displayName || 'Unnamed skin';
         const nameElement = document.createElement('h3');
         nameElement.textContent = skinName;
         skinElement.appendChild(nameElement);
@@ -30,4 +55,62 @@ function displaySkins(skins) {
 
         skinContainer.appendChild(skinElement);
     });
+}
+
+function displaySkinDetails(skin, tiersByUuid) {
+    const skinContainer = document.getElementById('skin-grid');
+    const skinName = skin.displayName || 'Unnamed skin';
+    const detail = document.getElementById('skin-detail-template').content.cloneNode(true);
+    detail.querySelector('[data-skin-name]').textContent = skinName;
+
+    const imageElement = detail.querySelector('[data-skin-image]');
+    if (skin.displayIcon) {
+        imageElement.src = skin.displayIcon;
+        imageElement.alt = skinName;
+    } else {
+        imageElement.remove();
+    }
+
+    const tier = tiersByUuid.get(skin.contentTierUuid);
+    detail.querySelector('[data-skin-tier]').textContent =
+        tier ? tier.displayName : 'Unknown';
+
+    const chromasGrid = detail.querySelector('[data-skin-chromas]');
+    const chromaTemplate = document.getElementById('chroma-template');
+    (skin.chromas || []).forEach(chroma => {
+        const chromaElement = chromaTemplate.content.cloneNode(true);
+        chromaElement.querySelector('[data-chroma-name]').textContent =
+            chroma.displayName || 'Unnamed chroma';
+
+        const chromaImage = chromaElement.querySelector('[data-chroma-image]');
+        const chromaImageUrl = chroma.displayIcon || chroma.fullRender;
+        if (chromaImageUrl) {
+            chromaImage.src = chromaImageUrl;
+            chromaImage.alt = chroma.displayName || 'Skin chroma';
+        } else {
+            chromaImage.remove();
+        }
+
+        chromasGrid.appendChild(chromaElement);
+    });
+
+    skinContainer.replaceChildren(detail);
+}
+
+function displayNotFound() {
+    const skinContainer = document.getElementById('skin-grid');
+    const notFoundElement = document.createElement('div');
+    notFoundElement.classList.add('skin-not-found');
+
+    const message = document.createElement('p');
+    message.textContent = 'Skin not found.';
+    notFoundElement.appendChild(message);
+
+    const backLink = document.createElement('a');
+    backLink.classList.add('back-link');
+    backLink.href = 'mainpage.html';
+    backLink.textContent = 'Back to all skins';
+    notFoundElement.appendChild(backLink);
+
+    skinContainer.replaceChildren(notFoundElement);
 }
