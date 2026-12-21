@@ -13,31 +13,13 @@ async function fetchRandomSkinData() {
             tiersResponse.json()
         ]);
         const skins = skinsData.data;
-		
-		/* Brie's testing */
-		console.log(skins);
-		console.log("Length of skins JSON array "+ skins.length  );
 		var randomSkinIndex = Math.floor(Math.random() * skins.length );
 		var randomSkin = skins[randomSkinIndex];
 		var randomUuid =  randomSkin['uuid'];
-		console.log(randomSkin)
-		console.log("Random Skin Uuid: " + randomUuid);
-		console.log( randomSkin['displayIcon'] );
-
-		const randomSkinDiv = document.getElementById("randomSkinDiv");
-
-		const randomIMG = document.createElement("img");
-		randomIMG.src = randomSkin['displayIcon'];
-
-		randomSkinDiv.appendChild(randomIMG);
-
-		window.location.href = "mainpage.html?skin=" + randomUuid;
-
 		
-
+		window.location.href = "mainpage.html?skin=" + randomUuid;
 	} catch (error) {
         console.error('Error fetching skin data:', error);
-        /* document.getElementById('skin-grid').textContent = 'Unable to load skins right now.'; */
     }
 }
 
