@@ -16,3 +16,11 @@ Our website is designed for PC and Laptop Screens, but it also renders quite wel
 --- 
 # Developer Manual
 
+## Saving skins with Supabase
+
+1. Run [`supabase/saved_skins.sql`](./supabase/saved_skins.sql) in the Supabase SQL Editor.
+2. Set `SUPABASE_URL` and `SUPABASE_KEY` in the server environment. `SUPABASE_KEY` must be a server-only service-role key; do not put it in browser code or commit it.
+3. Run the Express app locally with `npm start` and open `http://localhost:3000`, or deploy it to Vercel with the same environment variables.
+
+The saved list is keyed by the browser's generated visitor ID. It is not authentication; clearing browser storage loses the ID, and the ID should not be used to protect sensitive data.
+
