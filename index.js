@@ -5,6 +5,7 @@ const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
 const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
+const path = require('path');
 
 const app = express();
 const port = 3000;
@@ -17,14 +18,28 @@ app.use(express.static(__dirname + '/public'));
 // Initialize Supabase Client
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
-const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
+const supabase = supabaseUrl && supabaseKey
+	? supabaseClient.createClient(supabaseUrl, supabaseKey)
+	: null;
+
+if (!supabase) {
+	console.error('Supabase is not configured. Saved-skin API requests will be unavailable.');
+}
 
 app.get('/', (req, res) => {
-	res.sendFile('/public/homepage.html', { root: __dirname });
+	res.sendFile(path.join(__dirname, 'public', 'homepage.html'));
 })
 
 const visitorIdPattern = /^[A-Za-z0-9-]{1,64}$/;
 const skinUuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+app.use('/api/saved-skins', (req, res, next) => {
+	if (!supabase) {
+		return res.status(503).json({ error: 'Saved skins are not configured on this server' });
+	}
+
+	next();
+});
 
 app.get('/api/saved-skins/:visitorId', async (req, res) => {
 	const { visitorId } = req.params;
