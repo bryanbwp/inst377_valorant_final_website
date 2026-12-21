@@ -1,6 +1,3 @@
-let savedSkinIds = new Set();
-let savedSkinData = [];
-
 // Fetches weapon skins, shuffles the slides, and starts the autoplay carousel.
 async function loadWeaponSkins() {
     const status = document.getElementById('weapon-skin-status');
@@ -13,7 +10,6 @@ async function loadWeaponSkins() {
         }
 
         const {data: skins} = await response.json();
-        initializeSavedSkins(skins);
         renderWeaponSkinCharts(skins);
 
         const shuffledSkins = [...skins];
@@ -94,83 +90,6 @@ async function loadWeaponSkins() {
         console.error('Unable to load Valorant weapon skins:', error);
         status.textContent = 'Unable to load weapon skins right now.';
     }
-}
-
-// Load the saved UUIDs from Supabase using this browser's visitor ID.
-async function initializeSavedSkins(skins) {
-    savedSkinData = skins;
-
-    try {
-        savedSkinIds = new Set(await window.savedSkinStorage.load());
-        renderSavedSkins();
-    } catch (error) {
-        console.error('Unable to load saved skins:', error);
-        document.getElementById('saved-skins-status').textContent =
-            'Saved skins are unavailable because the server could not be reached.';
-    }
-}
-
-// Add a remove button so users can manage saved skins on this page.
-function createRemoveSavedButton(skin) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.classList.add('save-skin-button');
-    button.textContent = 'Remove from saved';
-    button.addEventListener('click', () => toggleSavedSkin(skin, button));
-    return button;
-}
-
-// Remove a skin from Supabase, then refresh the list on success.
-async function toggleSavedSkin(skin, button) {
-    button.disabled = true;
-    try {
-        await window.savedSkinStorage.remove(skin.uuid);
-        savedSkinIds.delete(skin.uuid);
-        renderSavedSkins();
-    } catch (error) {
-        console.error('Unable to save skin list:', error);
-        document.getElementById('saved-skins-status').textContent =
-            'Could not update saved skins. Check the server connection.';
-    } finally {
-        if (button.isConnected) {
-            button.disabled = false;
-        }
-    }
-}
-
-// Rebuild the saved-skins section from the IDs stored for this visitor.
-function renderSavedSkins() {
-    const container = document.getElementById('saved-skins-grid');
-    const status = document.getElementById('saved-skins-status');
-    const savedSkins = savedSkinData.filter(skin => savedSkinIds.has(skin.uuid));
-    container.replaceChildren();
-
-    if (savedSkins.length === 0) {
-        status.textContent = 'No skins saved yet. Open a skin from the Skins tab to save it.';
-        return;
-    }
-
-    status.textContent = `${savedSkins.length} skin(s) saved in this browser.`;
-    savedSkins.forEach(skin => {
-        const card = document.createElement('article');
-        card.classList.add('saved-skin-card');
-
-        const imageUrl = skin.displayIcon ||
-            ((skin.chromas || []).find(chroma => chroma.fullRender) || {}).fullRender;
-        if (imageUrl) {
-            const image = document.createElement('img');
-            image.src = imageUrl;
-            image.alt = skin.displayName || 'Valorant weapon skin';
-            image.loading = 'lazy';
-            card.appendChild(image);
-        }
-
-        const name = document.createElement('h3');
-        name.textContent = skin.displayName || 'Unnamed weapon skin';
-        card.appendChild(name);
-        card.appendChild(createRemoveSavedButton(skin));
-        container.appendChild(card);
-    });
 }
 
 // Counts skins by content tier and weapon class, then renders both charts.

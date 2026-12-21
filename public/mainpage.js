@@ -111,8 +111,6 @@ function displaySkinDetails(skin, tiersByUuid) {
         imageElement.remove();
     }
 
-    configureSaveButton(detail, skin);
-
     // The skin API gives a tier UUID; the separate tier map provides its name.
     const tier = tiersByUuid.get(skin.contentTierUuid);
     detail.querySelector('[data-skin-tier]').textContent =
@@ -141,49 +139,6 @@ function displaySkinDetails(skin, tiersByUuid) {
     });
 
     skinContainer.replaceChildren(detail);
-}
-
-// Load the saved state and persist changes through the server.
-async function configureSaveButton(detail, skin) {
-    const button = detail.querySelector('[data-save-skin]');
-    const status = detail.querySelector('[data-save-status]');
-
-    button.disabled = true;
-    try {
-        const savedSkinIds = new Set(await window.savedSkinStorage.load());
-        const updateButton = () => {
-            const isSaved = savedSkinIds.has(skin.uuid);
-            button.textContent = isSaved ? 'Remove from saved' : 'Save skin';
-            button.setAttribute('aria-pressed', String(isSaved));
-        };
-
-        updateButton();
-        button.disabled = false;
-        button.addEventListener('click', async () => {
-            const wasSaved = savedSkinIds.has(skin.uuid);
-            button.disabled = true;
-            try {
-                if (wasSaved) {
-                    await window.savedSkinStorage.remove(skin.uuid);
-                    savedSkinIds.delete(skin.uuid);
-                } else {
-                    await window.savedSkinStorage.add(skin.uuid);
-                    savedSkinIds.add(skin.uuid);
-                }
-                status.textContent = '';
-                updateButton();
-            } catch (error) {
-                console.error('Unable to update saved skins:', error);
-                status.textContent = 'Could not update saved skins. Check the server connection.';
-            } finally {
-                button.disabled = false;
-            }
-        });
-    } catch (error) {
-        console.error('Unable to load saved skins:', error);
-        button.disabled = true;
-        status.textContent = 'Saved skins are unavailable because the server could not be reached.';
-    }
 }
 
 // Give the user a way back when the URL contains an unknown skin UUID.
