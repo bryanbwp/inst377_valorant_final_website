@@ -22,8 +22,10 @@ async function fetchData() {
             skinsResponse.json(),
             tiersResponse.json()
         ]);
-        const skins = skinsData.data;
+        const skins = skinsData.data; 
+        // Index tiers by UUID so each skin's tier can be found quickly.
         const tiersByUuid = new Map(tiersData.data.map(tier => [tier.uuid, tier]));
+        // The skin UUID in the query string selects the detail view.
         const selectedUuid = new URLSearchParams(window.location.search).get('skin');
         const selectedSkin = skins.find(skin => skin.uuid === selectedUuid);
         document.getElementById('skin-search-container').hidden = Boolean(selectedUuid);
@@ -97,6 +99,7 @@ function displaySkinCards(skins) {
 function displaySkinDetails(skin, tiersByUuid) {
     const skinContainer = document.getElementById('skin-grid');
     const skinName = skin.displayName || 'Unnamed skin';
+    // Clone the template so the HTML layout stays separate from API data.
     const detail = document.getElementById('skin-detail-template').content.cloneNode(true);
     detail.querySelector('[data-skin-name]').textContent = skinName;
 
@@ -108,6 +111,7 @@ function displaySkinDetails(skin, tiersByUuid) {
         imageElement.remove();
     }
 
+    // The skin API gives a tier UUID; the separate tier map provides its name.
     const tier = tiersByUuid.get(skin.contentTierUuid);
     detail.querySelector('[data-skin-tier]').textContent =
         tier ? tier.displayName : 'Unknown';
@@ -122,6 +126,7 @@ function displaySkinDetails(skin, tiersByUuid) {
             chroma.displayName || 'Unnamed chroma';
 
         const chromaImage = chromaElement.querySelector('[data-chroma-image]');
+        // Some chromas have only a full-render image instead of a display icon.
         const chromaImageUrl = chroma.displayIcon || chroma.fullRender;
         if (chromaImageUrl) {
             chromaImage.src = chromaImageUrl;

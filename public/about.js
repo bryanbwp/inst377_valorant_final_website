@@ -13,16 +13,19 @@ async function loadWeaponSkins() {
         renderWeaponSkinCharts(skins);
 
         const shuffledSkins = [...skins];
+        
         for (let index = shuffledSkins.length - 1; index > 0; index--) {
             const randomIndex = Math.floor(Math.random() * (index + 1));
             [shuffledSkins[index], shuffledSkins[randomIndex]] =
                 [shuffledSkins[randomIndex], shuffledSkins[index]];
         }
 
+        // Build slides off-screen, then add them to the page in one update.
         const fragment = document.createDocumentFragment();
 
         shuffledSkins.forEach(skin => {
             const chromas = skin.chromas || [];
+            // Fall back to a chroma render when a skin has no display icon.
             const imageUrl = skin.displayIcon ||
                 (chromas.find(chroma => chroma.fullRender) || {}).fullRender;
             if (!imageUrl) {
@@ -110,6 +113,7 @@ async function renderWeaponSkinCharts(skins) {
         const tierNames = new Map(
             tiersResult.data.map(tier => [tier.uuid, tier.displayName])
         );
+        // Skins store tier UUIDs, so translate them to display names before counting.
         const tierCounts = new Map();
         skins.forEach(skin => {
             const tierName = tierNames.get(skin.contentTierUuid) || 'No Content Tier';
@@ -118,6 +122,7 @@ async function renderWeaponSkinCharts(skins) {
 
         const weaponCounts = new Map();
         weaponsResult.data.forEach(weapon => {
+            // Remove the API enum prefix and group each weapon's skins by class.
             const category = (weapon.category || '').split('::').pop() || 'Other';
             weaponCounts.set(
                 category,
@@ -126,6 +131,7 @@ async function renderWeaponSkinCharts(skins) {
         });
 
         const chartColors = ['#FF4655', '#EFC94C', '#43AA8B', '#577590', '#9B5DE5', '#F9844A', '#4CC9F0'];
+        
         const chartOptions = {
             responsive: true,
             maintainAspectRatio: false,
