@@ -4,7 +4,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>About Us</title>
         <link rel="stylesheet" href="valorant_website.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
         <script src="visitor-id.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
+        <script src="about.js" defer></script>
     </head>
     <body>
         <header>
@@ -15,15 +19,40 @@
                 <li><a href="homepage.html">Home</a></li>
                 <li><a href="mainpage.html">Skins</a></li>
                 <li><a href="skinrandomizer.html">Randomizer</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="about.html">More Info</a></li>
             </ul>
         </nav>
         <main>
             <p>Welcome to our Valorant Skins website! We are a community of skin enthusiasts dedicated 
                 to providing the best selection and information about Valorant skins.</p>
-            <div class = 'image-carousel'>
-                <div class="swiper-wrapper" id="card slides"></div>
-            </div>
+            <section class="weapon-skin-section" aria-labelledby="weapon-skin-heading">
+                <h2 id="weapon-skin-heading">Valorant Weapon Skins</h2>
+                <p id="weapon-skin-status" role="status">Loading weapon skins...</p>
+                <div class="swiper weapon-skin-swiper" aria-label="Valorant weapon skins">
+                    <div class="swiper-wrapper" id="weapon-skin-slides"></div>
+                    <div class="swiper-button-prev" aria-label="Previous weapon skin"></div>
+                    <div class="swiper-button-next" aria-label="Next weapon skin"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+            <section class="skin-statistics" aria-labelledby="skin-statistics-heading">
+                <h2 id="skin-statistics-heading">Weapon Skin Statistics</h2>
+                <p id="skin-chart-status" role="status">Loading skin statistics...</p>
+                <div class="skin-chart-grid">
+                    <article class="skin-chart-card">
+                        <h3>Skins by Content Tier</h3>
+                        <div class="skin-chart-container">
+                            <canvas id="tier-chart" aria-label="Number of skins per content tier" role="img"></canvas>
+                        </div>
+                    </article>
+                    <article class="skin-chart-card">
+                        <h3>Skins by Weapon Class</h3>
+                        <div class="skin-chart-container">
+                            <canvas id="weapon-chart" aria-label="Number of skins per weapon class" role="img"></canvas>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </main>
 
         <div class = "about-container">
