@@ -1,8 +1,16 @@
-# Title: 
-#### Made by Bryan A. and Nathan C. 
+# Valorant Skins Website
+#### Made by Bryan A. and Nathan C.
 
 ### Description
 
+  
+
 ### Target Browsers
 
-### Developer Manual?
+  
+[Developer Manual](#developer-manual)
+
+
+
+
+# Developer Manual
