@@ -243,3 +243,35 @@ nav a {
 	height: 120px;
 	object-fit: contain;
 }
+
+/*About Page Styling*/
+main p {
+	font-family: 'Barlow', sans-serif;
+	font-size: 1.2em;
+	line-height: 1.5;
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.about-container h2 {
+	font-family: 'Valorant', sans-serif;
+	color: #FF4655;
+	font-size: 2em;
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.about-section {
+	background-color: #1A2631;
+	border: 1px solid #34424F;
+	border-radius: 8px;
+	padding: 20px;
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.about-section ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
